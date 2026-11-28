@@ -155,7 +155,7 @@ export const hubComparisonRows = [
     need: 'Want one project from the lineup delivered?',
     offer: 'Quarterly Initiative',
     price:
-      '$9,500 — one project, full includes list, industry peer evaluation ($3,800 value)',
+      '$9,500 — one outcome in 6 weeks, full includes list, peer evaluation closing report',
   },
   {
     need: 'Need a technology leader on call?',

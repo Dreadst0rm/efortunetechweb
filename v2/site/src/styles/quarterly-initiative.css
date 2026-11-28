@@ -116,6 +116,69 @@
   font-style: italic;
 }
 
+.qi-hero-assurance {
+  margin: 0.75rem 0 0;
+  font-size: 0.95rem;
+  color: var(--color-text-subtle);
+  text-align: center;
+  max-width: 36rem;
+}
+
+.qi-includes__scope {
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+
+.qi-includes__split {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .qi-includes__split {
+    grid-template-columns: 1fr min(14rem, 32%);
+  }
+}
+
+.qi-includes__value-line {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.35;
+}
+
+.qi-includes__value .qi-footnote {
+  margin-top: 0.5rem;
+}
+
+.qi-protection {
+  margin-top: 0.5rem;
+}
+
+.qi-protection__title {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.qi-protection__subtitle {
+  margin: 1.25rem 0 0.5rem;
+  font-size: 1rem;
+}
+
+.qi-protection__list {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.qi-protection__list li {
+  margin: 0.5rem 0;
+}
+
+.qi-protection__list--muted {
+  color: var(--color-text-subtle);
+}
+
 .qi-includes {
   margin-top: 0.5rem;
 }

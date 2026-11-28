@@ -23,7 +23,7 @@ export const pricingTiers = [
     title: 'Quarterly Initiative',
     price: '$9,500',
     detail:
-      'Any one project from the hands-on lineup: assessment, roadmap, verified delivery, executive readout, runbooks and handoff, 30-day post-delivery support, and industry peer evaluation ($3,800 value included). No long-term contract.',
+      'Any one hands-on lineup project: one agreed outcome in 6 weeks, with assessment, roadmap, verified delivery, executive readout, runbooks, 30-day support, and included industry peer evaluation closing report. No long-term contract.',
     cta: {
       label: 'Start your quarter',
       href: '/contact.html?interest=quarterly-initiative',

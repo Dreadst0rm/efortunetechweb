@@ -1,10 +1,13 @@
 import QuarterlyInitiativeBadge from '../components/QuarterlyInitiativeBadge'
+import QuarterlyInvestmentProtection from '../components/QuarterlyInvestmentProtection'
 import QuarterlyProjectIncludes from '../components/QuarterlyProjectIncludes'
 import {
   QUARTERLY_INITIATIVE_PRICE,
-  quarterlyInitiativePitch,
+  quarterlyHeroHeadline,
+  quarterlyHeroSubhead,
   quarterlyLargerProjectsNote,
-  quarterlyNoContract,
+  quarterlyScopingCtaAssurance,
+  quarterlyScopingCtaLabel,
 } from '../quarterlyInitiative'
 
 const CONTACT_BOOK = '/contact.html?interest=quarterly-initiative'
@@ -46,39 +49,20 @@ const initiatives = [
 
 const processSteps = [
   {
-    title: 'Pick from the lineup',
-    body: 'Choose any one project on the hands-on offer list—or we map your priority to the closest fit.',
+    title: 'Scoping call',
+    body: 'We confirm which lineup project fits, draft the written scope, outcome, and price, and schedule week one.',
   },
   {
-    title: 'Define success and delivery',
-    body: 'We agree on the outcome, timeline, and who does what before kickoff. No surprise scope.',
+    title: 'Sign acceptance and kick off',
+    body: 'You sign the acceptance test in week one. We align with your team or MSP on who does what—no surprise scope.',
   },
   {
-    title: 'Deliver through the quarter',
-    body: 'I lead with your team or IT provider, hands-on where it counts, until the agreed outcome is met.',
+    title: 'Deliver within 6 weeks',
+    body: 'We work hands-on with your team until the agreed outcome is built, verified, and ready to hand off.',
   },
   {
-    title: 'Industry evaluation',
-    body: 'You receive a full report on peers, competition, and future readiness—the included evaluation valued at $3,800 on its own.',
-  },
-] as const
-
-const partnerPoints = [
-  {
-    title: 'Proof before commitment',
-    body: 'You see real results from one focused project before you decide on anything bigger.',
-  },
-  {
-    title: 'Momentum that compounds',
-    body: 'Each quarter can build on the last. A steady technology leader beats starting from scratch every time.',
-  },
-  {
-    title: 'Executive leadership without a full-time hire',
-    body: 'Get the strategic direction of a CTO or CIO for a fraction of what a full-time executive costs.',
-  },
-  {
-    title: 'A seat at your table',
-    body: "When you're ready, a fractional CTO or CIO retainer gives you ongoing strategy, vendor management, and roadmap oversight, month after month.",
+    title: 'Handoff and peer evaluation',
+    body: 'We deliver runbooks, executive readout, 30-day support, and the included industry peer evaluation closing report.',
   },
 ] as const
 
@@ -90,36 +74,40 @@ export default function QuarterlyInitiativePage() {
         <div className="bp-hero__content">
           <div className="bp-title-frame">
             <h1 id="qi-hero-title" className="bp-title">
-              Any one lineup project. {QUARTERLY_INITIATIVE_PRICE}.
+              {quarterlyHeroHeadline}
             </h1>
           </div>
           <QuarterlyInitiativeBadge />
-          <p className="bp-sub">{quarterlyInitiativePitch}</p>
-          <p className="qi-no-contract">{quarterlyNoContract}</p>
+          <p className="bp-sub">{quarterlyHeroSubhead}</p>
           <p className="bp-inline-cta">
             <a href="/hands-on">See expertise that&apos;s hard to hire</a>
           </p>
           <div className="bp-hero__actions" aria-label="Primary actions">
             <a className="bp-hero__btn bp-hero__btn--primary" href={CONTACT_BOOK}>
-              Start my project
+              {quarterlyScopingCtaLabel}
             </a>
             <a className="bp-hero__btn bp-hero__btn--secondary" href="#qi-process">
               See how it works
             </a>
           </div>
+          <p className="qi-hero-assurance">{quarterlyScopingCtaAssurance}</p>
         </div>
       </section>
 
       <article className="bp-article qi-page__body">
         <section className="qi-section">
-          <QuarterlyProjectIncludes showNoContract />
+          <QuarterlyProjectIncludes showScope showValueLine />
           <p className="qi-footnote">{quarterlyLargerProjectsNote}</p>
+        </section>
+
+        <section className="qi-section">
+          <QuarterlyInvestmentProtection />
         </section>
 
         <section className="qi-section" aria-labelledby="qi-initiatives-title">
           <h2 id="qi-initiatives-title">Choose your project</h2>
           <p className="bp-lead">
-            Examples of what you can tackle in one quarter—or{' '}
+            Examples you can tackle in one 6-week project—or{' '}
             <a href="/hands-on">browse the full hands-on lineup</a>.
           </p>
           <div className="qi-initiative-grid">
@@ -149,33 +137,18 @@ export default function QuarterlyInitiativePage() {
           </ol>
         </section>
 
-        <section className="qi-section" aria-labelledby="qi-partner-title">
-          <h2 id="qi-partner-title">From one quarter to a technology partner</h2>
-          <p className="bp-lead">
-            A good way to start working together. Many teams continue with advisory or fractional
-            leadership after the first quarter.
-          </p>
-          <ul className="qi-partner-list">
-            {partnerPoints.map((item) => (
-              <li key={item.title}>
-                <strong>{item.title}:</strong> {item.body}
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <section className="qi-section qi-section--cta" aria-labelledby="qi-cta-title">
-          <h2 id="qi-cta-title">Pick your project</h2>
+          <h2 id="qi-cta-title">Ready to scope your project?</h2>
           <p className="bp-lead">
-            {QUARTERLY_INITIATIVE_PRICE} for any one hands-on lineup project—including assessment, roadmap, delivery,
-            executive readout, runbooks, 30-day support, and the closing industry peer evaluation.
+            {QUARTERLY_INITIATIVE_PRICE} for one agreed outcome in 6 weeks—including assessment, roadmap, delivery,
+            executive readout, runbooks, support, and the closing industry peer evaluation.
           </p>
-          <p>{quarterlyNoContract}</p>
           <p>
             <a className="bp-hero__btn bp-hero__btn--primary" href={CONTACT_BOOK}>
-              Book my strategy session
+              {quarterlyScopingCtaLabel}
             </a>
           </p>
+          <p className="qi-hero-assurance">{quarterlyScopingCtaAssurance}</p>
         </section>
       </article>
     </div>

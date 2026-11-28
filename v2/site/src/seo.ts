@@ -130,7 +130,7 @@ export const pages: Record<string, PageSeo> = {
   'quarterly-initiative/index.html': {
     title: 'The $9,500 Quarterly Initiative | Efortune LLC',
     description:
-      'Any one hands-on lineup project for $9,500: assessment, roadmap, verified delivery, executive readout, runbooks, 30-day support, and industry peer evaluation ($3,800 value included). No long-term contract.',
+      'One hard technology project for $9,500: agreed outcome in 6 weeks, full deliverables, peer evaluation closing report, and clear investment protections. No long-term contract.',
     canonicalPath: '/quarterly-initiative',
     ogImage: defaultImage,
   },

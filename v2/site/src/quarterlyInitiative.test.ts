@@ -3,7 +3,9 @@ import {
   QUARTERLY_INITIATIVE_PRICE,
   quarterlyLargerProjectsNote,
   quarterlyProjectIncludes,
-  quarterlyProjectIncludesHeading,
+  quarterlyProjectScope,
+  quarterlyScopingCtaLabel,
+  quarterlyValueLine,
   startWithQuarterlyLine,
 } from './quarterlyInitiative'
 
@@ -19,11 +21,23 @@ describe('quarterlyInitiative copy', () => {
       '30 days of post-delivery support',
       'Industry peer evaluation (closing report)',
     ])
-    expect(quarterlyProjectIncludes[6].body).toMatch(/\$3,800/)
+    const bodies = quarterlyProjectIncludes.map((i) => i.body).join(' ')
+    expect(bodies).not.toMatch(/valued at/i)
+    expect(quarterlyProjectIncludes[5].body).toMatch(/next-business-day/i)
+    expect(quarterlyProjectIncludes[6].body).toMatch(/included closing report/i)
   })
 
-  it('uses the includes heading with the list price', () => {
-    expect(quarterlyProjectIncludesHeading).toBe(`What your ${QUARTERLY_INITIATIVE_PRICE} project includes`)
+  it('states one outcome in six weeks', () => {
+    expect(quarterlyProjectScope).toMatch(/6 weeks/)
+  })
+
+  it('uses the value line without strike-through pricing', () => {
+    expect(quarterlyValueLine).toMatch(/\$25,000/)
+    expect(quarterlyValueLine).not.toMatch(/9,999|was \$|save \$/i)
+  })
+
+  it('uses the scoping call CTA', () => {
+    expect(quarterlyScopingCtaLabel).toMatch(/scoping call/i)
   })
 
   it('points larger work to the project tier', () => {
@@ -31,6 +45,6 @@ describe('quarterlyInitiative copy', () => {
   })
 
   it('uses the standard start line on service pages', () => {
-    expect(startWithQuarterlyLine).toBe('Start with any one project for $9,500.')
+    expect(startWithQuarterlyLine).toBe(`Start with any one project for ${QUARTERLY_INITIATIVE_PRICE}.`)
   })
 })

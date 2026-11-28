@@ -1,3 +1,4 @@
+import QuarterlyInvestmentProtection from '../components/QuarterlyInvestmentProtection'
 import QuarterlyProjectIncludes from '../components/QuarterlyProjectIncludes'
 import { pricingSummary, pricingTiers } from '../pricing'
 
@@ -15,7 +16,10 @@ export default function PricingPage() {
           <p className="bp-pricing-tier__price">{tier.price}</p>
           <p>{tier.detail}</p>
           {tier.id === 'quarterly-initiative' ? (
-            <QuarterlyProjectIncludes variant="short" />
+            <>
+              <QuarterlyProjectIncludes variant="short" showScope />
+              <QuarterlyInvestmentProtection variant="short" />
+            </>
           ) : null}
           {'children' in tier && tier.children ? (
             <div className="bp-pricing-tier__split">
