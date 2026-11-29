@@ -1,5 +1,11 @@
+import {
+  QUARTERLY_INITIATIVE_PRICE,
+  quarterlyEligibility,
+  quarterlyEligibilityBadgeLine,
+} from '../quarterlyInitiative'
+
 const BADGE_HREF = '/quarterly-initiative'
-const BADGE_LABEL = 'Quarterly Initiative: any one lineup project for $9,500'
+const BADGE_LABEL = `Quarterly Initiative: ${QUARTERLY_INITIATIVE_PRICE}. ${quarterlyEligibility}`
 
 function CompassBracketIcon() {
   return (
@@ -34,9 +40,9 @@ export default function QuarterlyInitiativeBadge() {
         <CompassBracketIcon />
         <span className="qi-offer-badge__copy">
           <span className="qi-offer-badge__title">
-            Quarterly Initiative, <strong className="qi-offer-badge__price">$9,500</strong>
+            Quarterly Initiative, <strong className="qi-offer-badge__price">{QUARTERLY_INITIATIVE_PRICE}</strong>
           </span>
-          <span className="qi-offer-badge__hint">One project + industry evaluation included</span>
+          <span className="qi-offer-badge__hint">{quarterlyEligibilityBadgeLine}</span>
         </span>
       </span>
     </a>

@@ -1,14 +1,17 @@
 import QuarterlyInitiativeBadge from '../components/QuarterlyInitiativeBadge'
 import QuarterlyInvestmentProtection from '../components/QuarterlyInvestmentProtection'
 import QuarterlyProjectIncludes from '../components/QuarterlyProjectIncludes'
+import EntityNotice from '../components/EntityNotice'
 import {
   QUARTERLY_INITIATIVE_PRICE,
+  quarterlyEligibility,
   quarterlyHeroHeadline,
   quarterlyHeroSubhead,
   quarterlyLargerProjectsNote,
   quarterlyScopingCtaAssurance,
   quarterlyScopingCtaLabel,
 } from '../quarterlyInitiative'
+import { freeOfferDisclosure, peerEvaluationDisclaimer } from '../legalCopy'
 
 const CONTACT_BOOK = '/contact.html?interest=quarterly-initiative'
 
@@ -19,7 +22,7 @@ const initiatives = [
   },
   {
     title: 'IT resilience',
-    body: 'Find the weak points in your systems and build a setup that stays up when something fails.',
+    body: 'Find the weak points in your systems and build a setup built to stay available, with failover and tested restores.',
   },
   {
     title: 'Disaster recovery',
@@ -91,12 +94,14 @@ export default function QuarterlyInitiativePage() {
             </a>
           </div>
           <p className="qi-hero-assurance">{quarterlyScopingCtaAssurance}</p>
+          <p className="qi-hero-assurance">{freeOfferDisclosure}</p>
         </div>
       </section>
 
       <article className="bp-article qi-page__body">
         <section className="qi-section">
-          <QuarterlyProjectIncludes showScope showValueLine />
+          <QuarterlyProjectIncludes showValueLine />
+          <p className="qi-value-footnote qi-peer-disclaimer">{peerEvaluationDisclaimer}</p>
           <p className="qi-footnote">{quarterlyLargerProjectsNote}</p>
         </section>
 
@@ -140,8 +145,8 @@ export default function QuarterlyInitiativePage() {
         <section className="qi-section qi-section--cta" aria-labelledby="qi-cta-title">
           <h2 id="qi-cta-title">Ready to scope your project?</h2>
           <p className="bp-lead">
-            {QUARTERLY_INITIATIVE_PRICE} for one agreed outcome in 6 weeks—including assessment, roadmap, delivery,
-            executive readout, runbooks, support, and the closing industry peer evaluation.
+            {QUARTERLY_INITIATIVE_PRICE}. {quarterlyEligibility} Includes assessment, roadmap, delivery, executive
+            readout, runbooks, support, and the closing industry peer evaluation.
           </p>
           <p>
             <a className="bp-hero__btn bp-hero__btn--primary" href={CONTACT_BOOK}>
@@ -150,6 +155,7 @@ export default function QuarterlyInitiativePage() {
           </p>
           <p className="qi-hero-assurance">{quarterlyScopingCtaAssurance}</p>
         </section>
+        <EntityNotice />
       </article>
     </div>
   )

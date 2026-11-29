@@ -1,4 +1,6 @@
+import EntityNotice from '../components/EntityNotice'
 import { HandsOnLadder, HandsOnPageActions, HowIWorkStrip } from '../components/HandsOnShared'
+import { securityRiskDisclaimer } from '../legalCopy'
 import { quarterlyNoContract, startWithQuarterlyLine } from '../quarterlyInitiative'
 
 export default function ZeroTrustPage() {
@@ -36,8 +38,10 @@ export default function ZeroTrustPage() {
           </p>
         </section>
 
+        <p className="bp-disclosure">{securityRiskDisclaimer}</p>
         <HowIWorkStrip />
         <HandsOnLadder />
+        <EntityNotice />
 
         <section aria-labelledby="zt-cta-title">
           <h2 id="zt-cta-title">Close the VPN blast radius</h2>

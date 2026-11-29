@@ -1,11 +1,16 @@
+import EntityNotice from '../components/EntityNotice'
 import { HandsOnLadder, HandsOnPageActions, HowIWorkStrip } from '../components/HandsOnShared'
 import HubOfferLinks from '../components/HubOfferLinks'
+import QuarterlyInvestmentProtection from '../components/QuarterlyInvestmentProtection'
 import QuarterlyProjectIncludes from '../components/QuarterlyProjectIncludes'
+import { insuranceBrokerDisclosure, freeOfferDisclosure } from '../legalCopy'
+import { QUARTERLY_INITIATIVE_PRICE, quarterlyEligibility } from '../quarterlyInitiative'
 import {
   hardToHireOutcomes,
   handsOnTechnicalPages,
   hubComparisonRows,
   hubPrimaryOffers,
+  outageContextLine,
   outageReferences,
 } from '../handsOn'
 
@@ -55,11 +60,15 @@ export default function HandsOnHubPage() {
         <section aria-labelledby="ho-lineup-title">
           <h2 id="ho-lineup-title">The offer lineup</h2>
           <p className="bp-lead">
-            Start with a free Resilience Snapshot, deliver any one lineup project for $9,500 through the{' '}
-            <a href="/quarterly-initiative">Quarterly Initiative</a>, or scope a larger multi-part project on{' '}
+            Start with a free Resilience Snapshot, or a Quarterly Initiative project at {QUARTERLY_INITIATIVE_PRICE}{' '}
+            when scope fits ({quarterlyEligibility}) — see{' '}
+            <a href="/quarterly-initiative">Quarterly Initiative</a>. Larger scopes on{' '}
             <a href="/pricing.html">pricing</a>.
           </p>
+          <p>{freeOfferDisclosure}</p>
           <QuarterlyProjectIncludes variant="short" showNoContract />
+          <QuarterlyInvestmentProtection variant="short" />
+          <p className="bp-disclosure">{insuranceBrokerDisclosure}</p>
           <div className="ho-offer-list">
             {hubPrimaryOffers.map((offer) => (
               <article key={offer.id} className="ho-offer bp-service-card" id={offer.id}>
@@ -122,10 +131,8 @@ export default function HandsOnHubPage() {
         <section className="ho-outages" aria-labelledby="ho-why-title">
           <h2 id="ho-why-title">Why this matters</h2>
           <p>
-            Provider outages and misconfigurations still take companies offline—even when backups
-            exist. Recent examples include a major pension fund losing access to its Google Cloud
-            environment in May 2024 and the global IT disruption tied to a CrowdStrike software update
-            in July 2024.
+            {outageContextLine} Recent examples include a major pension fund losing access to its Google Cloud
+            environment in May 2024 and the global IT disruption tied to a CrowdStrike software update in July 2024.
           </p>
           <ul>
             {outageReferences.map((ref) => (
@@ -146,6 +153,7 @@ export default function HandsOnHubPage() {
           </p>
           <HandsOnPageActions />
         </section>
+        <EntityNotice />
       </article>
     </div>
   )

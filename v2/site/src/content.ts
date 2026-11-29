@@ -26,7 +26,7 @@ export const pillars = [
     id: 'development',
     title: 'Development',
     blurb:
-      'Rescue stalled projects and stand up AI as a practice—with guardrails, governance, and use cases that pay off, not one-off experiments.',
+      'Rescue stalled projects and help set up AI as a practice—with guardrails, governance, and use cases tied to measurable results, not one-off experiments.',
     proof:
       'Stalled business application delivered in 9 months after 3+ years of failed attempts; release cadence moved from quarterly to biweekly.',
   },
@@ -34,7 +34,7 @@ export const pillars = [
     id: 'infrastructure',
     title: 'Infrastructure platforms',
     blurb:
-      'Cloud moves and consolidation, network modernization, and Microsoft 365 and Azure platforms, built to stay up, fail over cleanly, and grow with you, with AI used only where it is safe.',
+      'Cloud moves and consolidation, network modernization, and Microsoft 365 and Azure platforms, built to stay available with failover, and grow with you.',
     proof: 'Phased AWS/GCP and Kubernetes migration; SD-WAN replacing costly private circuits.',
   },
   {
@@ -49,7 +49,7 @@ export const pillars = [
     id: 'security',
     title: 'Security',
     blurb:
-      'Close the gaps attackers look for first: stronger sign-in, email and domain protection with Keystone, and audit readiness (PCI, SOC 2, GDPR, and federal encryption requirements) sized for a company like yours.',
+      'Prioritize and fix the weaknesses that most often lead to incidents: stronger sign-in, email and domain protection with Keystone, and help organizing evidence auditors commonly ask for (for example PCI DSS, SOC 2, and GDPR)—sized for a company like yours.',
     proof:
       'Built a security team and automated audit controls; FIPS work that kept $10M in yearly revenue.',
   },
@@ -113,7 +113,7 @@ export const caseStudies: CaseStudy[] = [
       'Workforce growing about 40% a year needed infrastructure, security, and audits that kept up.',
     did: 'I scaled infrastructure, set up the security team, automated SOC 2 and PCI audit controls, and moved releases to short agile cycles with automated database deployments.',
     outcome:
-      '99.9% SLA for 10 years; quarterly to biweekly releases; helped grow from a $5M startup to a $100M valuation.',
+      '99.9% SLA for 10 years; quarterly to biweekly releases; contributed to growth from a $5M startup to a $100M valuation.',
   },
   {
     id: 'case-3',
@@ -164,13 +164,13 @@ export const testimonials = [
     quote:
       'Having Ed as an advisor on these initiatives helped my team make unbiased decisions about the technology we wanted to leverage.',
     author: 'Chris',
-    role: 'Infrastructure leader, national building-products distributor',
+    role: '(former colleague of Ed), infrastructure leader, national building-products distributor',
   },
   {
     quote:
       'His cross-functional experience, dogged nature, and insightful genius created powerful, cost-saving solutions that were repeatable across the enterprise.',
     author: 'Doug',
-    role: 'Colleague, enterprise email-security vendor',
+    role: '(former colleague of Ed), enterprise email-security vendor',
   },
 ] as const
 

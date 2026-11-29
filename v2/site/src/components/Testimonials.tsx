@@ -1,4 +1,5 @@
 import { testimonials } from '../content'
+import { testimonialsNote } from '../legalCopy'
 import type { RemixVariant } from '../remixes/types'
 
 export default function Testimonials({
@@ -27,6 +28,7 @@ export default function Testimonials({
           </figure>
         ))}
       </div>
+      <p className={`${variant}-testimonials__note`}>{testimonialsNote}</p>
     </section>
   )
 }

@@ -1,3 +1,5 @@
+import { entityNotice } from '../legalCopy'
+
 export default function Footer() {
   return (
     <footer className="site-footer">
@@ -5,9 +7,10 @@ export default function Footer() {
         <div>
           <strong>efortune.tech</strong>
           <p>
-            Fractional CIO and vCIO services for companies of 50 to 2,000 employees. Together we
-            decide where your technology money goes so it grows the business.
+            Fractional CIO and vCIO services for companies of 50 to 2,000 employees. Together we decide
+            where your technology money goes so it grows the business.
           </p>
+          <p className="site-footer__entity">{entityNotice}</p>
         </div>
         <div>
           <strong>Company</strong>
@@ -35,6 +38,17 @@ export default function Footer() {
             </li>
             <li>
               <a href="/blog/">Blog</a>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <strong>Legal</strong>
+          <ul>
+            <li>
+              <a href="/terms">Terms</a>
+            </li>
+            <li>
+              <a href="/privacy">Privacy</a>
             </li>
           </ul>
         </div>

@@ -34,7 +34,7 @@ export function HandsOnLadder({ id = 'engagement-ladder' }: { id?: string }) {
 export function HowIWorkStrip({ id = 'how-i-work' }: { id?: string }) {
   return (
     <section className="ho-how" aria-labelledby={id}>
-      <h2 id={id}>How I work</h2>
+      <h2 id={id}>How we work</h2>
       <ul className="ho-how__grid">
         {howIWorkStrip.map((item) => (
           <li key={item.title} className="ho-how__card">

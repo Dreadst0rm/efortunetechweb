@@ -1,3 +1,4 @@
+import EntityNotice from '../components/EntityNotice'
 import { HandsOnLadder, HandsOnPageActions, HowIWorkStrip } from '../components/HandsOnShared'
 import { quarterlyNoContract, startWithQuarterlyLine } from '../quarterlyInitiative'
 
@@ -30,14 +31,15 @@ export default function PerformanceScalePage() {
             <li>Capacity notes so the next growth spike is planned, not discovered at 2 a.m.</li>
           </ul>
           <p>
-            <strong>{startWithQuarterlyLine}</strong> {quarterlyNoContract} Larger scoped engagements:
-            $12,000–$25,000 depending on stack and traffic shape.{' '}
+            <strong>{startWithQuarterlyLine}</strong> {quarterlyNoContract}{' '}
+            <strong>Multi-part or larger scopes:</strong> $12,000–$25,000 depending on stack and traffic shape.{' '}
             <a href="/quarterly-initiative">Quarterly Initiative details</a>.
           </p>
         </section>
 
         <HowIWorkStrip />
         <HandsOnLadder />
+        <EntityNotice />
 
         <section aria-labelledby="ps-cta-title">
           <h2 id="ps-cta-title">Find what&apos;s slow</h2>

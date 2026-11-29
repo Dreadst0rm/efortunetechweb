@@ -1,3 +1,5 @@
+import { QUARTERLY_INITIATIVE_PRICE, quarterlyEligibility, quarterlyPricingBlurb } from './quarterlyInitiative'
+
 export const pricingSummary = {
   intro:
     'Straightforward options from an hour of advice through a focused project or interim CIO coverage, including resilience, disaster recovery, performance, scale, and security.',
@@ -21,9 +23,8 @@ export const pricingTiers = [
   {
     id: 'quarterly-initiative',
     title: 'Quarterly Initiative',
-    price: '$9,500',
-    detail:
-      'Any one hands-on lineup project: one agreed outcome in 6 weeks, with assessment, roadmap, verified delivery, executive readout, runbooks, 30-day support, and included industry peer evaluation closing report. No long-term contract.',
+    price: `${QUARTERLY_INITIATIVE_PRICE} — ${quarterlyEligibility}`,
+    detail: `${quarterlyPricingBlurb} No long-term contract.`,
     cta: {
       label: 'Start your quarter',
       href: '/contact.html?interest=quarterly-initiative',

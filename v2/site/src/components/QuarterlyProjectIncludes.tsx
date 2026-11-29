@@ -3,7 +3,7 @@ import {
   quarterlyNoContract,
   quarterlyProjectIncludes,
   quarterlyProjectIncludesHeading,
-  quarterlyProjectScope,
+  quarterlyEligibility,
   quarterlyValueFootnote,
   quarterlyValueLine,
 } from '../quarterlyInitiative'
@@ -25,9 +25,10 @@ export default function QuarterlyProjectIncludes({
     return (
       <div className="qi-includes qi-includes--short">
         <p className="qi-includes__kicker">
-          <strong>{QUARTERLY_INITIATIVE_PRICE}</strong> includes:
+          <strong>{QUARTERLY_INITIATIVE_PRICE}</strong> — {quarterlyEligibility}
         </p>
-        {showScope && <p className="qi-includes__scope">{quarterlyProjectScope}</p>}
+        <p className="qi-includes__kicker">Includes:</p>
+        {showScope ? null : null}
         <ul className="qi-includes__short-list">
           {quarterlyProjectIncludes.map((item) => (
             <li key={item.title}>{item.title}</li>
@@ -41,7 +42,7 @@ export default function QuarterlyProjectIncludes({
   return (
     <section className="qi-includes" aria-labelledby="qi-includes-title">
       <h2 id="qi-includes-title">{quarterlyProjectIncludesHeading}</h2>
-      {showScope && <p className="qi-includes__scope">{quarterlyProjectScope}</p>}
+      <p className="qi-includes__scope">{quarterlyEligibility}</p>
       <div className={showValueLine ? 'qi-includes__split' : undefined}>
         <ol className="qi-offer-list">
           {quarterlyProjectIncludes.map((item) => (
@@ -51,9 +52,12 @@ export default function QuarterlyProjectIncludes({
           ))}
         </ol>
         {showValueLine ? (
-          <aside className="qi-includes__value" aria-label="Value compared to buying separately">
+          <aside className="qi-includes__value" aria-label="Comparable pricing">
             <p className="qi-includes__value-line">{quarterlyValueLine}</p>
-            <p className="qi-footnote">{quarterlyValueFootnote}</p>
+            <p className="qi-value-footnote">
+              {quarterlyValueFootnote}{' '}
+              <a href="/value-sources">See the sources</a>.
+            </p>
           </aside>
         ) : null}
       </div>

@@ -1,5 +1,7 @@
+import EntityNotice from '../components/EntityNotice'
 import { HandsOnLadder, HandsOnPageActions, HowIWorkStrip } from '../components/HandsOnShared'
-import { outageReferences } from '../handsOn'
+import { securityRiskDisclaimer } from '../legalCopy'
+import { outageContextLine, outageReferences } from '../handsOn'
 import { quarterlyNoContract, startWithQuarterlyLine } from '../quarterlyInitiative'
 
 const PROJECT_PRICE = '$15,000–$20,000 depending on industry'
@@ -33,16 +35,16 @@ export default function ResilienceRecoveryPage() {
             <li>Plain-English report plus technical appendix for your IT partner or internal team.</li>
           </ul>
           <p>
-            <strong>{startWithQuarterlyLine}</strong> {quarterlyNoContract} Larger scoped engagements:{' '}
-            {PROJECT_PRICE}. <a href="/quarterly-initiative">Quarterly Initiative details</a>.
+            <strong>{startWithQuarterlyLine}</strong> {quarterlyNoContract}{' '}
+            <strong>Larger or regulated scopes:</strong> {PROJECT_PRICE}.{' '}
+            <a href="/quarterly-initiative">Quarterly Initiative details</a>.
           </p>
         </section>
 
         <section className="ho-outages" aria-labelledby="rr-context-title">
           <h2 id="rr-context-title">Recent reminders</h2>
           <p>
-            Cloud misconfiguration and vendor outages still delete or block access to production
-            environments. Planning for provider failure is no longer optional for companies your size.
+            {outageContextLine} Planning for provider failure is no longer optional for companies your size.
           </p>
           <ul>
             {outageReferences.map((ref) => (
@@ -55,8 +57,10 @@ export default function ResilienceRecoveryPage() {
           </ul>
         </section>
 
+        <p className="bp-disclosure">{securityRiskDisclaimer}</p>
         <HowIWorkStrip />
         <HandsOnLadder />
+        <EntityNotice />
 
         <section aria-labelledby="rr-cta-title">
           <h2 id="rr-cta-title">Ready to test the plan?</h2>

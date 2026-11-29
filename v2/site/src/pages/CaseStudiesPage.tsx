@@ -1,4 +1,5 @@
 import { caseStudies } from '../content'
+import { caseStudiesLeadIn } from '../legalCopy'
 
 export default function CaseStudiesPage() {
   return (
@@ -6,9 +7,10 @@ export default function CaseStudiesPage() {
       <header>
         <h1>Case studies</h1>
         <p className="bp-lead">
-          Before Efortune — selected work from my years as an employee, described by company type
+          Before Efortune — selected work from Ed&apos;s years as an employee, described by company type
           only.
         </p>
+        <p>{caseStudiesLeadIn}</p>
       </header>
 
       {caseStudies.map((c) => (

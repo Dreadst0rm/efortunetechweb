@@ -1,5 +1,8 @@
 /** Shared CTAs and ladder copy for hands-on service pages. */
 
+import { QUARTERLY_INITIATIVE_PRICE, quarterlyEligibility } from './quarterlyInitiative'
+import { outageContextLine } from './legalCopy'
+
 export const RESILIENCE_SNAPSHOT_HREF = '/contact.html?interest=resilience-snapshot'
 
 export const primaryCta = {
@@ -16,7 +19,7 @@ export const hardToHireOutcomes = [
   {
     id: 'stability',
     title: 'Stability',
-    body: 'Systems stay up, costs stay predictable, and your team is not fighting the same fire every week.',
+    body: 'Systems built to stay available, costs stay predictable, and your team is not fighting the same fire every week.',
   },
   {
     id: 'security',
@@ -45,7 +48,7 @@ export const hubPrimaryOffers = [
     title: 'AI as a practice',
     outcomes: ['scalability', 'stability'] as const,
     summary:
-      'Stand up AI as an ongoing capability: use-case selection, guardrails, data safety, governance, and measuring payoff—not one-off tools your team forgets in a month.',
+      'Help your company set up AI as an ongoing capability: use-case selection, guardrails for data handling and acceptable use, governance, and measuring results.',
     links: [{ type: 'page', href: '/ai-practice', label: 'AI as a practice' }] as const satisfies readonly HubOfferLink[],
   },
   {
@@ -53,7 +56,7 @@ export const hubPrimaryOffers = [
     title: 'Technology direction',
     outcomes: ['stability'] as const,
     summary:
-      'A senior roadmap and decision-making partner when you do not have a full-time CIO or CTO—or start any one lineup project for $9,500 through the Quarterly Initiative.',
+      `A senior roadmap and decision-making partner when you do not have a full-time CIO or CTO—or start a Quarterly Initiative project at ${QUARTERLY_INITIATIVE_PRICE} when scope fits.`,
     links: [
       { type: 'page', href: '/pricing.html', label: 'Fractional and advisory pricing' },
       { type: 'page', href: '/quarterly-initiative', label: 'Quarterly Initiative' },
@@ -78,10 +81,10 @@ export const hubPrimaryOffers = [
   },
   {
     id: 'security-roadmap',
-    title: 'Cyber protection and a 3–5 year security roadmap',
+    title: 'Cybersecurity risk reduction and a 3–5 year security roadmap',
     outcomes: ['security'] as const,
     summary:
-      'Near-term hardening plus a written protection plan for the next 3–5 years—including help answering cyber insurance application questions and closing control gaps.',
+      'Near-term hardening plus a written security roadmap for the next 3–5 years—including cyber insurance readiness work on the controls insurers commonly ask about.',
     links: [
       { type: 'page', href: '/security-hardening', label: 'Security roadmap and hardening' },
       { type: 'contact', interest: 'cyber-insurance-readiness', label: 'Cyber insurance readiness' },
@@ -105,7 +108,7 @@ export const handsOnTechnicalPages = [
   {
     href: '/monitoring',
     label: 'Monitoring',
-    blurb: 'Catch email, domain, and health issues before customers do.',
+    blurb: 'Catch email and domain problems early—with limits on what Keystone checks.',
     outcomes: ['stability'] as const,
   },
 ] as const
@@ -114,7 +117,7 @@ export const engagementLadder = [
   {
     step: '1',
     title: 'Free Resilience Snapshot',
-    body: 'A 30-minute call plus a one-time check of two public pages’ basic health—enough to spot obvious gaps before you commit.',
+    body: 'A free 30-minute scoping call plus a one-time passive check of two public pages you name—no obligation.',
     cta: primaryCta,
   },
   {
@@ -149,13 +152,12 @@ export const hubComparisonRows = [
   {
     need: 'Need one problem solved?',
     offer: 'Fixed project',
-    price: '$10,000–$50,000',
+    price: 'Multi-part or larger scopes: $10,000–$50,000',
   },
   {
-    need: 'Want one project from the lineup delivered?',
+    need: 'One outcome that fits the Quarterly Initiative?',
     offer: 'Quarterly Initiative',
-    price:
-      '$9,500 — one outcome in 6 weeks, full includes list, peer evaluation closing report',
+    price: `${QUARTERLY_INITIATIVE_PRICE} — ${quarterlyEligibility} Includes list and peer evaluation closing report.`,
   },
   {
     need: 'Need a technology leader on call?',
@@ -170,6 +172,8 @@ export const hubComparisonRows = [
 ] as const
 
 /** Verified news sources for outage references on public pages. */
+export { outageContextLine }
+
 export const outageReferences = [
   {
     label: 'Guardian — UniSuper Google Cloud outage, May 2024',
@@ -181,8 +185,8 @@ export const outageReferences = [
   },
 ] as const
 
-/** General reference for controls insurers often ask about (not a guarantee of coverage). */
+/** General reference for controls insurers often ask about (not a promise of coverage). */
 export const cyberInsuranceReference = {
   label: 'CISA — cybersecurity best practices',
-  href: 'https://www.cisa.gov/resources-tools/resources/cybersecurity-best-practices',
+  href: 'https://www.cisa.gov/topics/cybersecurity-best-practices',
 } as const

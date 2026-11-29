@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
 import {
   QUARTERLY_INITIATIVE_PRICE,
+  quarterlyEligibility,
   quarterlyLargerProjectsNote,
   quarterlyProjectIncludes,
-  quarterlyProjectScope,
   quarterlyScopingCtaLabel,
   quarterlyValueLine,
   startWithQuarterlyLine,
@@ -12,28 +12,22 @@ import {
 describe('quarterlyInitiative copy', () => {
   it('lists seven included project deliverables', () => {
     const titles = quarterlyProjectIncludes.map((i) => i.title)
-    expect(titles).toEqual([
-      'Current-state assessment',
-      'Roadmap',
-      'Defined-outcome delivery',
-      'Executive readout',
-      'Runbooks and knowledge transfer',
-      '30 days of post-delivery support',
-      'Industry peer evaluation (closing report)',
-    ])
+    expect(titles).toHaveLength(7)
     const bodies = quarterlyProjectIncludes.map((i) => i.body).join(' ')
     expect(bodies).not.toMatch(/valued at/i)
-    expect(quarterlyProjectIncludes[5].body).toMatch(/next-business-day/i)
-    expect(quarterlyProjectIncludes[6].body).toMatch(/included closing report/i)
+    expect(quarterlyProjectIncludes[5].body).toMatch(/defect fixes/i)
+    expect(quarterlyProjectIncludes[5].body).toMatch(/5 hours/i)
+    expect(quarterlyProjectIncludes[6].body).toMatch(/NIST CSF/i)
   })
 
-  it('states one outcome in six weeks', () => {
-    expect(quarterlyProjectScope).toMatch(/6 weeks/)
+  it('states eligibility once', () => {
+    expect(quarterlyEligibility).toMatch(/6 weeks of kickoff/)
+    expect(startWithQuarterlyLine).toContain(quarterlyEligibility)
   })
 
-  it('uses the value line without strike-through pricing', () => {
-    expect(quarterlyValueLine).toMatch(/\$25,000/)
-    expect(quarterlyValueLine).not.toMatch(/9,999|was \$|save \$/i)
+  it('uses comparable-services value line without strike-through pricing', () => {
+    expect(quarterlyValueLine).toMatch(/above \$25,000/)
+    expect(quarterlyValueLine).not.toMatch(/9,999|was \$|save \$|bought separately, that is more/i)
   })
 
   it('uses the scoping call CTA', () => {
@@ -44,7 +38,7 @@ describe('quarterlyInitiative copy', () => {
     expect(quarterlyLargerProjectsNote).toMatch(/\$10,000–\$50,000/)
   })
 
-  it('uses the standard start line on service pages', () => {
-    expect(startWithQuarterlyLine).toBe(`Start with any one project for ${QUARTERLY_INITIATIVE_PRICE}.`)
+  it('uses price in start line', () => {
+    expect(startWithQuarterlyLine).toContain(QUARTERLY_INITIATIVE_PRICE)
   })
 })

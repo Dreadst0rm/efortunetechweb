@@ -1,3 +1,4 @@
+import EntityNotice from '../components/EntityNotice'
 import QuarterlyInvestmentProtection from '../components/QuarterlyInvestmentProtection'
 import QuarterlyProjectIncludes from '../components/QuarterlyProjectIncludes'
 import { pricingSummary, pricingTiers } from '../pricing'
@@ -17,7 +18,7 @@ export default function PricingPage() {
           <p>{tier.detail}</p>
           {tier.id === 'quarterly-initiative' ? (
             <>
-              <QuarterlyProjectIncludes variant="short" showScope />
+              <QuarterlyProjectIncludes variant="short" />
               <QuarterlyInvestmentProtection variant="short" />
             </>
           ) : null}
@@ -53,6 +54,7 @@ export default function PricingPage() {
           <a href={pricingSummary.keystone.href}>Run the free check</a>
         </p>
       </section>
+      <EntityNotice />
     </article>
   )
 }

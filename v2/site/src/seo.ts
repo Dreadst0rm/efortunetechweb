@@ -93,16 +93,16 @@ export const pages: Record<string, PageSeo> = {
     ogImage: defaultImage,
   },
   'security-hardening/index.html': {
-    title: 'Cyber protection & 3–5 year security roadmap | efortune.tech',
+    title: 'Cybersecurity risk reduction & 3–5 year security roadmap | efortune.tech',
     description:
-      'Near-term hardening plus a 3–5 year protection plan—help closing gaps and preparing evidence for cyber insurance applications without promising coverage.',
+      'Near-term hardening plus a written security roadmap—controls insurers commonly ask about, without selling or negotiating insurance.',
     canonicalPath: '/security-hardening',
     ogImage: defaultImage,
   },
   'ai-practice/index.html': {
     title: 'AI as a practice | efortune.tech',
     description:
-      'Stand up AI as an ongoing capability: use cases, guardrails, governance, data safety, and measuring payoff—not one-off tools.',
+      'Set up AI as an ongoing capability: use-case selection, guardrails, governance, and measuring results—with counsel and IT, not in place of them.',
     canonicalPath: '/ai-practice',
     ogImage: defaultImage,
   },
@@ -121,17 +121,36 @@ export const pages: Record<string, PageSeo> = {
     ogImage: defaultImage,
   },
   'monitoring/index.html': {
-    title: 'Monitoring & Keystone | efortune.tech',
+    title: 'Email & domain monitoring — Keystone | efortune.tech',
     description:
-      'Know email and domain problems before customers do—Keystone monitoring plus the same hands-on ladder for deeper fixes.',
+      'Catch email and domain problems early—Keystone checks SPF, DMARC, MX, and related records, not full application uptime.',
     canonicalPath: '/monitoring',
     ogImage: defaultImage,
   },
   'quarterly-initiative/index.html': {
     title: 'The $9,500 Quarterly Initiative | Efortune LLC',
     description:
-      'One hard technology project for $9,500: agreed outcome in 6 weeks, full deliverables, peer evaluation closing report, and clear investment protections. No long-term contract.',
+      'One hard technology project for $9,500: one outcome, one environment, 6 weeks from kickoff, peer evaluation closing report, and defined acceptance and refund terms. No long-term contract.',
     canonicalPath: '/quarterly-initiative',
+    ogImage: defaultImage,
+  },
+  'value-sources/index.html': {
+    title: 'Comparable service pricing sources | Efortune LLC',
+    description:
+      '2026 published US provider pricing used for the Quarterly Initiative comparable-services note.',
+    canonicalPath: '/value-sources',
+    ogImage: defaultImage,
+  },
+  'terms/index.html': {
+    title: 'Website terms | Efortune LLC',
+    description: 'Summary website terms for efortune.tech. Signed agreements control over website copy.',
+    canonicalPath: '/terms',
+    ogImage: defaultImage,
+  },
+  'privacy/index.html': {
+    title: 'Privacy policy | Efortune LLC',
+    description: 'How Efortune LLC handles contact form and Keystone data.',
+    canonicalPath: '/privacy',
     ogImage: defaultImage,
   },
   'about.html': {

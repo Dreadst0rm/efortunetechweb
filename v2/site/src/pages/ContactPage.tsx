@@ -1,4 +1,5 @@
 import { companySizes, contactInterests, contactTopics } from '../content'
+import { contactFormConsent, freeOfferDisclosure } from '../legalCopy'
 
 const SITEKEY = '0x4AAAAAAF8HJhDrsUWEA8c6'
 
@@ -8,8 +9,9 @@ export default function ContactPage() {
       <header className="bp-article">
         <h1>Contact</h1>
         <p className="bp-lead">
-          Tell me what you are trying to solve. I will reply within one business day.
+          Tell us what you are trying to solve. We typically reply within one business day.
         </p>
+        <p>{freeOfferDisclosure}</p>
       </header>
       <div className="bp-contact-layout">
         <aside className="bp-contact-keystone" aria-label="Email DNS quick check">
@@ -96,6 +98,10 @@ export default function ContactPage() {
                     <a href="mailto:hello@efortune.tech">hello@efortune.tech</a>.
                   </p>
                 </noscript>
+                <p className="bp-contact-consent">{contactFormConsent}</p>
+                <p className="bp-contact-legal">
+                  <a href="/terms">Terms</a> · <a href="/privacy">Privacy</a>
+                </p>
                 <button type="submit">Send message</button>
               </form>
             </div>

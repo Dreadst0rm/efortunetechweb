@@ -16,7 +16,7 @@ describe('BlueprintRemix', () => {
   it('shows the quarterly initiative badge above hero actions', () => {
     render(<BlueprintRemix />)
     const badge = screen.getByRole('link', {
-      name: /Quarterly Initiative: any one lineup project/i,
+      name: /Quarterly Initiative: \$9,500/i,
     })
     expect(badge).toHaveAttribute('href', '/quarterly-initiative')
   })

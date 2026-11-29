@@ -1,4 +1,6 @@
+import EntityNotice from '../components/EntityNotice'
 import { HandsOnLadder, HandsOnPageActions, HowIWorkStrip } from '../components/HandsOnShared'
+import { aiPracticeDisclaimer } from '../legalCopy'
 import { quarterlyNoContract, startWithQuarterlyLine } from '../quarterlyInitiative'
 
 export default function AiPracticePage() {
@@ -13,8 +15,8 @@ export default function AiPracticePage() {
             </h1>
           </div>
           <p className="bp-sub">
-            Help your company stand up AI as an ongoing capability: which use cases matter, where
-            guardrails and data safety live, how you govern rollout, and how you measure payoff.
+            Help your company set up AI as an ongoing capability: use-case selection, guardrails for data
+            handling and acceptable use, governance, and measuring results.
           </p>
           <HandsOnPageActions />
         </div>
@@ -25,11 +27,11 @@ export default function AiPracticePage() {
           <h2 id="ai-what-title">What we build together</h2>
           <ul>
             <li>Use-case selection tied to business outcomes—not demos that never ship.</li>
-            <li>Guardrails for data handling, access, and acceptable use—written so legal and IT agree.</li>
+            <li>Guardrails drafted with your legal counsel and IT, not in place of them.</li>
             <li>Governance: who approves new tools, how experiments graduate to production, and how you say no.</li>
-            <li>Measuring payoff: baselines, review cadence, and when to shut down work that does not earn its keep.</li>
-            <li>Safe adoption patterns from organizations your size—reduces risk without pretending AI is risk-free.</li>
+            <li>Measuring results: baselines, review cadence, and when to shut down work that does not earn its keep.</li>
           </ul>
+          <p className="bp-disclosure">{aiPracticeDisclaimer}</p>
           <p>
             <strong>{startWithQuarterlyLine}</strong> {quarterlyNoContract}{' '}
             <a href="/quarterly-initiative">Quarterly Initiative details</a>.
@@ -38,12 +40,13 @@ export default function AiPracticePage() {
 
         <HowIWorkStrip />
         <HandsOnLadder />
+        <EntityNotice />
 
         <section aria-labelledby="ai-cta-title">
           <h2 id="ai-cta-title">Make AI repeatable</h2>
           <p className="bp-lead">
-            <a href="/contact.html?interest=ai-practice">Book a Resilience Snapshot</a> and we will map where an
-            AI practice fits your team.
+            <a href="/contact.html?interest=ai-practice">Book a Resilience Snapshot</a> and we will map where an AI
+            practice fits your team.
           </p>
           <HandsOnPageActions />
         </section>

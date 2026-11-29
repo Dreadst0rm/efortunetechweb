@@ -1,4 +1,6 @@
+import EntityNotice from '../components/EntityNotice'
 import { HandsOnLadder, HandsOnPageActions, HowIWorkStrip } from '../components/HandsOnShared'
+import { securityRiskDisclaimer } from '../legalCopy'
 import { quarterlyNoContract, startWithQuarterlyLine } from '../quarterlyInitiative'
 
 export default function CloudMigrationPage() {
@@ -36,8 +38,10 @@ export default function CloudMigrationPage() {
           </p>
         </section>
 
+        <p className="bp-disclosure">{securityRiskDisclaimer}</p>
         <HowIWorkStrip />
         <HandsOnLadder />
+        <EntityNotice />
 
         <section aria-labelledby="cloud-cta-title">
           <h2 id="cloud-cta-title">Plan the move</h2>

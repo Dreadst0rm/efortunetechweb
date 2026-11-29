@@ -22,6 +22,9 @@ import MonitoringPage from '../src/pages/MonitoringPage'
 import AiPracticePage from '../src/pages/AiPracticePage'
 import CloudMigrationPage from '../src/pages/CloudMigrationPage'
 import ZeroTrustPage from '../src/pages/ZeroTrustPage'
+import ValueSourcesPage from '../src/pages/ValueSourcesPage'
+import TermsPage from '../src/pages/TermsPage'
+import PrivacyPage from '../src/pages/PrivacyPage'
 import AboutPage from '../src/pages/AboutPage'
 import { pages, renderHead, type PageSeo } from '../src/seo'
 import { htmlRootAttrs } from '../src/siteBuild'
@@ -64,6 +67,9 @@ const routes: Route[] = [
   route('ai-practice/index.html', 'hands-on', <AiPracticePage />),
   route('cloud-migration/index.html', 'hands-on', <CloudMigrationPage />),
   route('zero-trust/index.html', 'hands-on', <ZeroTrustPage />),
+  route('value-sources/index.html', 'home', <ValueSourcesPage />),
+  route('terms/index.html', 'home', <TermsPage />),
+  route('privacy/index.html', 'home', <PrivacyPage />),
   route('case-studies.html', 'case-studies', <CaseStudiesPage />),
   route('about.html', 'about', <AboutPage />),
   route(
