@@ -4,6 +4,7 @@ import {
   quarterlyEligibility,
   quarterlyLargerProjectsNote,
   quarterlyProjectIncludes,
+  quarterlyInvestmentProtectionItems,
   quarterlyScopingCtaLabel,
   quarterlyValueLine,
   startWithQuarterlyLine,
@@ -15,8 +16,10 @@ describe('quarterlyInitiative copy', () => {
     expect(titles).toHaveLength(7)
     const bodies = quarterlyProjectIncludes.map((i) => i.body).join(' ')
     expect(bodies).not.toMatch(/valued at/i)
+    expect(quarterlyProjectIncludes[5].body).toMatch(/next-business-day/i)
     expect(quarterlyProjectIncludes[5].body).toMatch(/defect fixes/i)
-    expect(quarterlyProjectIncludes[5].body).toMatch(/5 hours/i)
+    expect(quarterlyProjectIncludes[5].body).not.toMatch(/5.hour/i)
+    expect(quarterlyInvestmentProtectionItems.join(' ')).not.toMatch(/5.hour/i)
     expect(quarterlyProjectIncludes[6].body).toMatch(/NIST CSF/i)
   })
 

@@ -56,7 +56,7 @@ export const quarterlyProjectIncludes = [
   },
   {
     title: '30 days of post-delivery support',
-    body: 'Defect fixes in what we delivered at no charge, plus up to 5 hours of support (questions and small adjustments) with next-business-day response—for 30 days after handoff.',
+    body: 'For 30 days after handoff: next-business-day response for questions, small adjustments, and defect fixes on what we delivered.',
   },
   {
     title: 'Industry peer evaluation (closing report)',
@@ -80,7 +80,7 @@ export const quarterlyInvestmentProtectionItems = [
   'Tell us in writing by the end of week one that it isn’t a fit and you pay at most $1,500 for discovery; we refund the rest within 10 business days.',
   'We agree the pass/fail acceptance test in writing in week one. If delivery does not pass after two rounds of fixes, you do not pay the final $2,850 (your maximum total payment is $6,650).',
   'If we miss the agreed delivery date by more than 10 business days for reasons within our control, you receive a one-time $1,000 credit toward future work, valid for 12 months and not redeemable for cash.',
-  'For 30 days after handoff we correct defects in what we delivered at no charge. Separate from that, you get up to 5 hours of support (questions and small adjustments) with a next-business-day response.',
+  'For 30 days after handoff, next-business-day response for questions, small adjustments, and defect fixes on what we delivered.',
 ] as const
 
 export const quarterlyInvestmentProtectionShort = [
@@ -88,7 +88,7 @@ export const quarterlyInvestmentProtectionShort = [
   'Week-one fit exit (max $1,500 for discovery)',
   'Written acceptance test; two fix rounds',
   '$1,000 credit if we run 10+ business days late (12 months)',
-  'Defect fixes plus 5 hours support for 30 days',
+  '30-day post-delivery support with next-business-day response',
 ] as const
 
 export const quarterlyWhatWeDoNotPromise = [
