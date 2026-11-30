@@ -1,3 +1,6 @@
+import EntityNotice from '../components/EntityNotice'
+import QuarterlyInvestmentProtection from '../components/QuarterlyInvestmentProtection'
+import QuarterlyProjectIncludes from '../components/QuarterlyProjectIncludes'
 import { pricingSummary, pricingTiers } from '../pricing'
 
 export default function PricingPage() {
@@ -13,6 +16,12 @@ export default function PricingPage() {
           <h2>{tier.title}</h2>
           <p className="bp-pricing-tier__price">{tier.price}</p>
           <p>{tier.detail}</p>
+          {tier.id === 'quarterly-initiative' ? (
+            <>
+              <QuarterlyProjectIncludes variant="short" />
+              <QuarterlyInvestmentProtection variant="short" />
+            </>
+          ) : null}
           {'children' in tier && tier.children ? (
             <div className="bp-pricing-tier__split">
               {tier.children.map((child) => (
@@ -45,6 +54,7 @@ export default function PricingPage() {
           <a href={pricingSummary.keystone.href}>Run the free check</a>
         </p>
       </section>
+      <EntityNotice />
     </article>
   )
 }

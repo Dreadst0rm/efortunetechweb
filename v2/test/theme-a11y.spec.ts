@@ -13,6 +13,17 @@ const pages = [
   '/pricing.html',
   '/case-studies.html',
   '/quarterly-initiative',
+  '/value-sources',
+  '/terms',
+  '/privacy',
+  '/hands-on',
+  '/resilience-and-recovery',
+  '/performance-and-scale',
+  '/security-hardening',
+  '/monitoring',
+  '/ai-practice',
+  '/cloud-migration',
+  '/zero-trust',
   '/blog/',
 ] as const
 

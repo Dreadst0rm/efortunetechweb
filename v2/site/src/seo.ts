@@ -28,7 +28,7 @@ export const pages: Record<string, PageSeo> = {
     title: 'Fractional CIO & vCIO | efortune.tech',
     moduleScripts: ['/assets/islands/hero.js'],
     description:
-      'Fractional CIO and vCIO services for companies of 50 to 2,000 employees. Together we decide where your technology money goes so it grows the business, using 20+ years leading development, infrastructure, operations, and security.',
+      'Fractional CIO and vCIO for companies of 50 to 2,000 employees—hands-on expertise that is hard to hire: stability, security, scalability, and resiliency.',
     canonicalPath: '/',
     ogImage: defaultImage,
   },
@@ -71,11 +71,86 @@ export const pages: Record<string, PageSeo> = {
       'Hourly, advisory, fractional, vCIO, project, and interim CIO options from $150/hour through $20,000+/month.',
     canonicalPath: '/pricing.html',
   },
-  'quarterly-initiative/index.html': {
-    title: 'The $9,999.99 Quarterly Initiative | Efortune LLC',
+  'hands-on/index.html': {
+    title: 'Expertise that’s hard to hire | efortune.tech',
     description:
-      'One focused technology initiative per quarter, led by a senior technology executive. Strategy session, roadmap, and check-in for $9,999.99.',
+      'Hands-on stability, security, scalability, and resiliency—AI practice, cloud moves, zero trust, security roadmaps, and fixed-price technical projects.',
+    canonicalPath: '/hands-on',
+    ogImage: defaultImage,
+  },
+  'resilience-and-recovery/index.html': {
+    title: 'Resilience & disaster recovery projects | efortune.tech',
+    description:
+      'Ride the storm when your cloud provider does not—multi-cloud backups, tested restores, and runbooks from $15,000–$20,000.',
+    canonicalPath: '/resilience-and-recovery',
+    ogImage: defaultImage,
+  },
+  'performance-and-scale/index.html': {
+    title: 'Performance & scale — load-test-and-fix | efortune.tech',
+    description:
+      'Measure, fix, and prove faster response times before growth breaks what you have. Fixed projects from $12,000–$25,000.',
+    canonicalPath: '/performance-and-scale',
+    ogImage: defaultImage,
+  },
+  'security-hardening/index.html': {
+    title: 'Cybersecurity risk reduction & 3–5 year security roadmap | efortune.tech',
+    description:
+      'Near-term hardening plus a written security roadmap—controls insurers commonly ask about, without selling or negotiating insurance.',
+    canonicalPath: '/security-hardening',
+    ogImage: defaultImage,
+  },
+  'ai-practice/index.html': {
+    title: 'AI as a practice | efortune.tech',
+    description:
+      'Set up AI as an ongoing capability: use-case selection, guardrails, governance, and measuring results—with counsel and IT, not in place of them.',
+    canonicalPath: '/ai-practice',
+    ogImage: defaultImage,
+  },
+  'cloud-migration/index.html': {
+    title: 'Cloud migration & consolidation | efortune.tech',
+    description:
+      'Plan and lead cloud moves with cost control, failover, and runbooks your team can operate.',
+    canonicalPath: '/cloud-migration',
+    ogImage: defaultImage,
+  },
+  'zero-trust/index.html': {
+    title: 'Zero trust access (replace the VPN) | efortune.tech',
+    description:
+      'Identity-based access to apps—fewer open doors, better remote work, vendor-neutral design.',
+    canonicalPath: '/zero-trust',
+    ogImage: defaultImage,
+  },
+  'monitoring/index.html': {
+    title: 'Email & domain monitoring — Keystone | efortune.tech',
+    description:
+      'Catch email and domain problems early—Keystone checks SPF, DMARC, MX, and related records, not full application uptime.',
+    canonicalPath: '/monitoring',
+    ogImage: defaultImage,
+  },
+  'quarterly-initiative/index.html': {
+    title: 'The $9,500 Quarterly Initiative | Efortune LLC',
+    description:
+      'One hard technology project for $9,500: one outcome, one environment, 6 weeks from kickoff, peer evaluation closing report, and defined acceptance and refund terms. No long-term contract.',
     canonicalPath: '/quarterly-initiative',
+    ogImage: defaultImage,
+  },
+  'value-sources/index.html': {
+    title: 'Comparable service pricing sources | Efortune LLC',
+    description:
+      '2026 published US provider pricing used for the Quarterly Initiative comparable-services note.',
+    canonicalPath: '/value-sources',
+    ogImage: defaultImage,
+  },
+  'terms/index.html': {
+    title: 'Website terms | Efortune LLC',
+    description: 'Summary website terms for efortune.tech. Signed agreements control over website copy.',
+    canonicalPath: '/terms',
+    ogImage: defaultImage,
+  },
+  'privacy/index.html': {
+    title: 'Privacy policy | Efortune LLC',
+    description: 'How Efortune LLC handles contact form and Keystone data.',
+    canonicalPath: '/privacy',
     ogImage: defaultImage,
   },
   'about.html': {

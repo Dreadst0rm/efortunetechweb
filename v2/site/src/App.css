@@ -143,6 +143,44 @@ html[data-theme='dark'] .site-nav__cta {
   margin: 0.5rem 0 1rem 1.25rem;
 }
 
+.bp-disclosure,
+.bp-entity-notice {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-text);
+  margin: 1rem 0;
+}
+
+.bp-source-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bp-source-list__item {
+  margin: 1.5rem 0;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bp-source-list__title {
+  font-size: 1.05rem;
+  margin: 0 0 0.35rem;
+}
+
+.bp-contact-consent,
+.bp-contact-legal {
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.site-footer__entity {
+  font-size: 0.85rem;
+  margin-top: 0.75rem;
+  color: var(--color-text-muted);
+}
+
 .bp-contact-layout {
   display: flex;
   flex-direction: column;

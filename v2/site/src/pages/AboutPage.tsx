@@ -1,4 +1,6 @@
+import EntityNotice from '../components/EntityNotice'
 import { pillars, site, testimonials } from '../content'
+import { testimonialsNote } from '../legalCopy'
 
 export default function AboutPage() {
   return (
@@ -54,10 +56,10 @@ export default function AboutPage() {
       </section>
 
       <section>
-        <h2>How I work</h2>
+        <h2>How we work</h2>
         <p>
-          I operate across four pillars—development, infrastructure platforms, operations, and
-          security—and fold in AI only where it is safe and measurable.
+          We operate across four pillars—development, infrastructure platforms, operations, and
+          security—and apply AI with guardrails and measurable results.
         </p>
         <ul>
           {pillars.map((p) => (
@@ -80,6 +82,7 @@ export default function AboutPage() {
             </figcaption>
           </figure>
         ))}
+        <p>{testimonialsNote}</p>
       </section>
 
       <section>
@@ -97,6 +100,7 @@ export default function AboutPage() {
           <a href="/contact.html">Book a 30-minute call</a>
         </p>
       </section>
+      <EntityNotice />
     </article>
   )
 }
