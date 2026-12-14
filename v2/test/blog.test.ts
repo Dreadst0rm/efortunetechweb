@@ -10,14 +10,16 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
 const contentDir = path.join(root, 'site', 'content', 'blog', 'updates')
 
 describe('blog content', () => {
-  it('loads imported posts from daily-pulse', () => {
+  it('loads Digest editions from committed JSON files', () => {
     const posts = loadBlogPosts(contentDir)
-    expect(posts.length).toBeGreaterThanOrEqual(27)
+    expect(posts.length).toBeGreaterThanOrEqual(30)
     for (const post of posts) {
       expect(post.data.title.length).toBeGreaterThan(0)
       expect(post.data.sections.length).toBeGreaterThan(0)
       expect(blogPostPath(post.data.date)).toMatch(/^\/blog\/updates\/\d{4}-\d{2}-\d{2}\/$/)
     }
+    expect(posts[0]?.data.date).toBe('2026-12-04')
+    expect(posts[1]?.data.date).toBe('2026-11-27')
   })
 
   it('renders RSS with blog URLs', () => {
@@ -25,14 +27,6 @@ describe('blog content', () => {
     const xml = renderBlogRss(posts.slice(0, 2), 'https://efortune.tech')
     expect(xml).toContain('<link>https://efortune.tech/blog/</link>')
     expect(xml).toContain(`/blog/updates/${posts[0].data.date}/`)
-  })
-
-  it('records import manifest', () => {
-    const manifest = JSON.parse(
-      readFileSync(path.join(root, 'site', 'content', 'blog', 'import-manifest.json'), 'utf8'),
-    ) as { postCount: number; failed: unknown[] }
-    expect(manifest.postCount).toBeGreaterThanOrEqual(27)
-    expect(manifest.failed).toEqual([])
   })
 })
 

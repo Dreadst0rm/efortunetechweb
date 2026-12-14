@@ -47,10 +47,12 @@ describe('build output', () => {
     }
   })
 
-  it('ships blog index, RSS, and at least one post', () => {
+  it('ships blog index, RSS, and Digest edition pages', () => {
     expect(existsSync(path.join(dist, 'blog', 'index.html'))).toBe(true)
     expect(existsSync(path.join(dist, 'blog', 'rss.xml'))).toBe(true)
     expect(existsSync(path.join(dist, 'blog', 'updates', '2026-11-13', 'index.html'))).toBe(true)
+    expect(existsSync(path.join(dist, 'blog', 'updates', '2026-11-27', 'index.html'))).toBe(true)
+    expect(existsSync(path.join(dist, 'blog', 'updates', '2026-12-04', 'index.html'))).toBe(true)
     expect(existsSync(path.join(dist, 'digest'))).toBe(false)
   })
 
