@@ -12,14 +12,14 @@ const contentDir = path.join(root, 'site', 'content', 'blog', 'updates')
 describe('blog content', () => {
   it('loads Digest editions from committed JSON files', () => {
     const posts = loadBlogPosts(contentDir)
-    expect(posts.length).toBeGreaterThanOrEqual(30)
+    expect(posts.length).toBeGreaterThanOrEqual(31)
     for (const post of posts) {
       expect(post.data.title.length).toBeGreaterThan(0)
       expect(post.data.sections.length).toBeGreaterThan(0)
       expect(blogPostPath(post.data.date)).toMatch(/^\/blog\/updates\/\d{4}-\d{2}-\d{2}\/$/)
     }
-    expect(posts[0]?.data.date).toBe('2026-12-04')
-    expect(posts[1]?.data.date).toBe('2026-11-27')
+    expect(posts[0]?.data.date).toBe('2026-12-11')
+    expect(posts[1]?.data.date).toBe('2026-12-04')
   })
 
   it('renders RSS with blog URLs', () => {

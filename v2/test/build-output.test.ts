@@ -53,6 +53,7 @@ describe('build output', () => {
     expect(existsSync(path.join(dist, 'blog', 'updates', '2026-11-13', 'index.html'))).toBe(true)
     expect(existsSync(path.join(dist, 'blog', 'updates', '2026-11-27', 'index.html'))).toBe(true)
     expect(existsSync(path.join(dist, 'blog', 'updates', '2026-12-04', 'index.html'))).toBe(true)
+    expect(existsSync(path.join(dist, 'blog', 'updates', '2026-12-11', 'index.html'))).toBe(true)
     expect(existsSync(path.join(dist, 'digest'))).toBe(false)
   })
 
