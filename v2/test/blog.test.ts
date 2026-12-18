@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { listUpdateDates } from '../scripts/blog-updates-lib.mjs'
 import { loadBlogPosts } from '../site/src/blog/loadUpdates'
 import { blogPostPath } from '../site/src/blog/dates'
 import { renderBlogRss } from '../site/src/blog/rss'
@@ -11,15 +12,24 @@ const contentDir = path.join(root, 'site', 'content', 'blog', 'updates')
 
 describe('blog content', () => {
   it('loads Digest editions from committed JSON files', () => {
+    const editionDates = listUpdateDates(contentDir)
+    expect(editionDates.length).toBeGreaterThanOrEqual(31)
+
     const posts = loadBlogPosts(contentDir)
-    expect(posts.length).toBeGreaterThanOrEqual(31)
+    expect(posts.length).toBe(editionDates.length)
+
     for (const post of posts) {
       expect(post.data.title.length).toBeGreaterThan(0)
       expect(post.data.sections.length).toBeGreaterThan(0)
       expect(blogPostPath(post.data.date)).toMatch(/^\/blog\/updates\/\d{4}-\d{2}-\d{2}\/$/)
     }
-    expect(posts[0]?.data.date).toBe('2026-12-11')
-    expect(posts[1]?.data.date).toBe('2026-12-04')
+
+    const sortedDates = [...editionDates].sort((a, b) => b.localeCompare(a))
+    expect(posts[0]?.data.date).toBe(sortedDates[0])
+    expect(posts[1]?.data.date).toBe(sortedDates[1])
+    for (let i = 0; i < posts.length - 1; i++) {
+      expect(posts[i].data.date.localeCompare(posts[i + 1].data.date)).toBeGreaterThanOrEqual(0)
+    }
   })
 
   it('renders RSS with blog URLs', () => {
