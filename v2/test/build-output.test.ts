@@ -2,8 +2,11 @@ import { existsSync, readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { listUpdateDates } from '../scripts/blog-updates-lib.mjs'
 
-const dist = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'dist')
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..')
+const dist = path.join(root, 'dist')
+const updatesDir = path.join(root, 'site', 'content', 'blog', 'updates')
 
 const requiredPages = [
   'index.html',
@@ -50,10 +53,14 @@ describe('build output', () => {
   it('ships blog index, RSS, and Digest edition pages', () => {
     expect(existsSync(path.join(dist, 'blog', 'index.html'))).toBe(true)
     expect(existsSync(path.join(dist, 'blog', 'rss.xml'))).toBe(true)
-    expect(existsSync(path.join(dist, 'blog', 'updates', '2026-11-13', 'index.html'))).toBe(true)
-    expect(existsSync(path.join(dist, 'blog', 'updates', '2026-11-27', 'index.html'))).toBe(true)
-    expect(existsSync(path.join(dist, 'blog', 'updates', '2026-12-04', 'index.html'))).toBe(true)
-    expect(existsSync(path.join(dist, 'blog', 'updates', '2026-12-11', 'index.html'))).toBe(true)
+    const editionDates = listUpdateDates(updatesDir)
+    expect(editionDates.length).toBeGreaterThan(0)
+    for (const date of editionDates) {
+      expect(
+        existsSync(path.join(dist, 'blog', 'updates', date, 'index.html')),
+        `missing dist/blog/updates/${date}/index.html`,
+      ).toBe(true)
+    }
     expect(existsSync(path.join(dist, 'digest'))).toBe(false)
   })
 

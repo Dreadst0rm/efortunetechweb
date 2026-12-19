@@ -16,8 +16,5 @@ describe('blog update editions', () => {
   it('lists edition JSON files in the content folder', () => {
     const dates = listUpdateDates(updatesDir)
     expect(dates.length).toBeGreaterThanOrEqual(31)
-    expect(dates).toContain('2026-11-27')
-    expect(dates).toContain('2026-12-04')
-    expect(dates).toContain('2026-12-11')
   })
 })
