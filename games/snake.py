@@ -123,8 +123,8 @@ def main():
             # hit a wall
             if head_x < 0 or head_x >= COLS or head_y < 0 or head_y >= ROWS:
                 game_over = True
-            # hit yourself
-            elif new_head in snake:
+            # hit yourself (tail will vacate on a normal move)
+            elif new_head in snake[:-1]:
                 game_over = True
             else:
                 snake.insert(0, new_head)
