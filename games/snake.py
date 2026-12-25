@@ -124,19 +124,24 @@ def main():
             if head_x < 0 or head_x >= COLS or head_y < 0 or head_y >= ROWS:
                 game_over = True
             # hit yourself
-            elif new_head in snake:
-                game_over = True
+            # if we are not eating, the tail moves away, so that cell is ok
             else:
-                snake.insert(0, new_head)
-
-                if new_head == food:
-                    score = score + 1
-                    food = spawn_food(snake)
-                    # speed up a little, but not too much
-                    if speed < 18:
-                        speed = speed + 0.4
+                body = snake
+                if new_head != food:
+                    body = snake[:-1]
+                if new_head in body:
+                    game_over = True
                 else:
-                    snake.pop()
+                    snake.insert(0, new_head)
+
+                    if new_head == food:
+                        score = score + 1
+                        food = spawn_food(snake)
+                        # speed up a little, but not too much
+                        if speed < 18:
+                            speed = speed + 0.4
+                    else:
+                        snake.pop()
 
         draw_game(snake, food, score, game_over)
         clock.tick(speed)
